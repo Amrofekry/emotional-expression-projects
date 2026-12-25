@@ -197,4 +197,4 @@ pre code { white-space: pre; }
 .views figcaption { padding: 0.5rem 0 0; color: var(--soft); line-height: 1.35; }
 #hand-wave { width: 100%; height: auto; margin-bottom: 0.8rem; } #hand-wave path { fill: none; stroke: var(--vein); stroke-width: 2; stroke-linejoin: round; } #hand-wave circle { fill: var(--ink); stroke: var(--page); stroke-width: 1.5; } #hand-wave line { stroke: var(--line); } #hand-wave text { font: 13px "Mona Sans", system-ui, sans-serif; fill: var(--soft); }
 @media (max-width: 60rem) { .bench { grid-template-columns: 1fr; gap: 1.6rem; } }
-@media (max-width: 44rem) { #hand-wave text { font-size: 16.5px; } }
+@media (max-width: 44rem) { #hand-wave text { font-size: 15.5px; } }
