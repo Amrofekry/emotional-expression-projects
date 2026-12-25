@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#results">Skip to the content</a>
+<a class="skip" href="#try-face">Skip to the content</a>
 
 <header class="hero">
   <div class="hero-text">
     <h1>Can a hand show what a face shows?</h1>
     <p>Build and honestly test a classifier that predicts which of seven emotional expressions a person was showing. Work from face images, or from near-infrared (NIR) videos of the veins on the back of the hand.</p>
     <p class="term">Course project for third and fourth year students, Spring 2027</p>
-    <p class="actions"><a class="button" href="try.html">Try both projects with your camera</a> <a href="#results">See the results</a> <a href="emotion-project.zip" download>Download starter code</a></p>
+    <p class="actions"><a class="button" href="#try-face">Try both projects with your camera</a> <a href="#results">See the results</a> <a href="emotion-project.zip" download>Download starter code</a></p>
   </div>
   <canvas id="hand" width="440" height="600" role="img" aria-label="Drawing of the back of a hand in false-colour infrared, with dark veins running from the wrist to the fingers"></canvas>
   <figure class="pulse">
@@ -28,10 +28,56 @@
 </header>
 
 <nav aria-label="Sections"><div>
-  <a href="try.html">Try it</a><a href="#results">Results</a><a href="#projects">Projects</a><a href="#trap">The trap</a><a href="#data">Data</a><a href="#rules">Rules</a><a href="#steps">Steps</a><a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#ethics">Ethics</a><a href="#code">Code</a>
+  <a href="#try-face">Try your face</a><a href="#try-hand">Try your hand</a><a href="#results">Results</a><a href="#projects">Projects</a><a href="#trap">The trap</a><a href="#data">Data</a><a href="#rules">Rules</a><a href="#steps">Steps</a><a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#ethics">Ethics</a><a href="#code">Code</a>
 </div></nav>
 
 <main>
+<section id="try-face" class="wide tool face">
+  <h2>Face: which expression do you show?</h2>
+  <p>Try both projects with your camera. Everything runs on your device: no picture or video leaves it, and nothing is saved.</p>
+  <div class="bench">
+    <div>
+      <div class="stage"><video id="face-video" class="mirror" playsinline muted></video><canvas id="face-photo" hidden></canvas><canvas id="face-marks" class="marks-layer mirror"></canvas><p id="face-hint">Look straight at the camera, in good light, one person at a time.</p></div>
+      <div class="controls"><button class="button" id="face-start">Start camera</button><label class="button plain">Choose a photo<input type="file" id="face-file" accept="image/*"></label><select id="face-camera" aria-label="Camera" hidden></select></div>
+      <p class="status" id="face-status" role="status"></p>
+    </div>
+    <div>
+      <p class="answer" id="face-answer">No picture yet</p>
+      <ul class="bars" id="face-bars"></ul>
+      <p class="note" id="face-note">With the camera on, the bars are the average of the last five pictures.</p>
+      <div class="views">
+        <figure><canvas id="face-seen" width="112" height="112"></canvas><figcaption>What the model sees</figcaption></figure>
+        <figure><canvas id="face-heat" width="112" height="112"></canvas><figcaption>Where it looked for its first answer</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p>The model names what a face shows, not what a person feels. On new people it was right in {{faces.image.0}}% of the tests, and it learned from actors in a studio. Expect more mistakes at home.</p>
+</section>
+<section id="try-hand" class="wide tool vein">
+  <h2>Hand: your pulse and veins</h2>
+  <div class="bench">
+    <div>
+      <div class="stage"><video id="hand-video" playsinline muted></video><canvas id="hand-marks" class="marks-layer"></canvas><p id="hand-hint">Fill the square with the back of your hand. Rest the hand on a table and use bright, steady light.</p></div>
+      <fieldset class="kind"><legend>Camera type</legend><label><input type="radio" name="kind" value="ordinary" checked> Ordinary camera</label><label><input type="radio" name="kind" value="infrared"> Infrared camera, bright hand on a dark background</label></fieldset>
+      <div class="controls"><button class="button" id="hand-start">Start camera</button><button class="button" id="hand-measure" hidden>Measure for 30 seconds</button><label class="button plain">Choose a video<input type="file" id="hand-file" accept="video/*"></label><select id="hand-camera" aria-label="Camera" hidden></select></div>
+      <progress id="hand-progress" max="1" value="0" hidden aria-label="Measurement"></progress>
+      <p class="status" id="hand-status" role="status"></p>
+    </div>
+    <div>
+      <p class="answer" id="hand-answer">No measurement yet</p>
+      <svg id="hand-wave" viewBox="0 0 600 210" role="img" aria-label="Pulse wave" hidden></svg>
+      <p class="note" id="hand-note">The result is a pulse wave and a heart rate, measured from tiny changes in skin brightness.</p>
+      <div class="views">
+        <figure><canvas id="hand-region" width="128" height="128"></canvas><figcaption>Hand region, contrast raised</figcaption></figure>
+        <figure><canvas id="hand-veins" width="128" height="128"></canvas><figcaption>Dark lines the program finds</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p>An ordinary camera shows veins only faintly, so some lines may be skin folds or hair. The project used infrared pictures.</p>
+  <p><strong>No emotion is named here, on purpose.</strong> The project could not test hand videos with expression labels, because they were not available. An emotion shown here would be made up. <a href="veins.html">See what the project did find</a>.</p>
+  <p class="note">The heart rate was checked on simulated infrared videos, not on real people with ordinary cameras. This is a class project, not a medical device.</p>
+</section>
+
 <section id="results" class="wide">
   <h2>Both projects, finished</h2>
   <div class="body pair">
@@ -217,5 +263,6 @@ python scripts/check_confounds.py MANIFEST</code></pre>
 </section>
 </main>
 <script src="script.js"></script>
+<script type="module" src="live/try.js"></script>
 </body>
 </html>

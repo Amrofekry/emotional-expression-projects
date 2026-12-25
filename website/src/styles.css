@@ -161,7 +161,7 @@ pre code { white-space: pre; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { nav, .pulse, #hand, .button { display: none; } .hero { background: none; color: inherit; } }
 
-/* Camera page */
+/* Camera tool */
 .tool > h2 { font-size: 2rem; margin-bottom: 1.3rem; }
 .tool.face { --own: var(--face); --own-dark: #00627B; } .tool.vein { --own: var(--vein); --own-dark: #8E0F3A; }
 .bench { display: grid; grid-template-columns: calc(53% - 1.3rem) minmax(0, 1fr); gap: 2.6rem; }
@@ -192,7 +192,7 @@ pre code { white-space: pre; }
 .bars i { background: #DCE8EA; height: 16px; border-radius: 0 4px 4px 0; } .bars b { display: block; height: 100%; width: 0; background: #7FB6C5; border-radius: 0 4px 4px 0; }
 .bars .first { font-weight: 700; } .bars .first b { background: var(--face); }
 .views { display: grid; grid-template-columns: repeat(2, minmax(0, 10rem)); gap: 1.6rem; align-items: start; margin-top: 1.2rem; }
-.bench { margin-bottom: 1.6rem; } .top + nav + main > .tool:first-child { padding-top: 3rem; }
+.bench { margin-bottom: 1.6rem; } main > .tool:first-child { padding-top: 3rem; }
 .views figure { margin: 0; } .views canvas { width: 100%; aspect-ratio: 1; background: #DCE8EA; border-radius: 4px; display: block; }
 .views figcaption { padding: 0.5rem 0 0; color: var(--soft); line-height: 1.35; }
 #hand-wave { width: 100%; height: auto; margin-bottom: 0.8rem; } #hand-wave path { fill: none; stroke: var(--vein); stroke-width: 2; stroke-linejoin: round; } #hand-wave circle { fill: var(--ink); stroke: var(--page); stroke-width: 1.5; } #hand-wave line { stroke: var(--line); } #hand-wave text { font: 13px "Mona Sans", system-ui, sans-serif; fill: var(--soft); }

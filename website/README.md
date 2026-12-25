@@ -2,7 +2,7 @@
 
 The pages at <https://emotion-expression-projects.vercel.app>. `npm install && npm run build` writes them to `public/`.
 
-`src/try.html` runs both projects on the visitor's camera, inside the browser. No picture is sent anywhere.
+The top of `src/index.html` runs both projects on the visitor's camera, inside the browser. No picture is sent anywhere.
 
 - `src/live/face.js` is Project A: MTCNN face detector, alignment, ResNet-18, Grad-CAM. The networks in `models/` were converted
   from the delivered PyTorch weights. On 40 pictures, each with two detector settings, it gave the same answers as the Python program.

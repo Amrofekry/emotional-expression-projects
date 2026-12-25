@@ -1,7 +1,7 @@
 # Emotional Expression Projects
 
 Two complete course projects, Spring 2027. Results at a glance: <https://emotion-expression-projects.vercel.app>.
-**[Try both with your own camera](https://emotion-expression-projects.vercel.app/try.html)**, in the browser, without installing anything.
+There you can also try both with your own camera, in the browser, without installing anything.
 
 | | [Project A: faces](project-a-faces) | [Project B: dorsal hand veins](project-b-veins) |
 |---|---|---|

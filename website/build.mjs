@@ -53,7 +53,7 @@ mkdirSync("public");
 const page = readFileSync("src/index.html", "utf8"), slot = '<div class="sets" id="sets"></div>';
 if (!page.includes(slot)) throw new Error("No place for the results in index.html");
 writeFileSync("public/index.html", fill(page.replace(slot, `<div class="sets">${html}</div>`)));
-for (const name of ["faces", "veins", "try"]) {
+for (const name of ["faces", "veins"]) {
   const [, title, about, body] = readFileSync(`src/${name}.html`, "utf8").match(/^<!-- title: (.*) -->\n<!-- description: (.*) -->\n([\s\S]*)$/);
   const head = page.slice(0, page.indexOf("<body>")).replace(/<title>.*<\/title>/, `<title>${title}</title>`).replace(/(name="description" content=")[^"]*/, `$1${about}`);
   writeFileSync(`public/${name}.html`, `${head}<body>\n${fill(body)}</body>\n</html>\n`);
@@ -61,7 +61,14 @@ for (const name of ["faces", "veins", "try"]) {
 for (const f of ["styles.css", "script.js", "favicon.svg"]) copyFileSync(`src/${f}`, `public/${f}`);
 copyFileSync("node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2", "public/mona-sans.woff2");
 
-// Camera page: the program, the runtime for the networks, and the networks themselves
+// The camera tool used to be a page of its own: old links lead to its place on the main page
+writeFileSync("public/try.html", `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Try both projects with your camera</title><link rel="canonical" href="./"><meta http-equiv="refresh" content="1; url=./#try-face">
+<script>location.replace("./#" + (location.hash === "#hand" ? "try-hand" : "try-face"));</script></head>
+<body><p><a href="./#try-face">Try both projects with your camera</a></p></body></html>
+`);
+
+// Camera tool: the program, the runtime for the networks, and the networks themselves
 cpSync("src/live", "public/live", { recursive: true });
 const ort = "node_modules/onnxruntime-web/dist/";
 copyFileSync(ort + "ort.wasm.min.mjs", "public/live/ort.min.mjs");
