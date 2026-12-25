@@ -1,0 +1,7 @@
+**Background.** Systems that recognise facial expressions often report high scores, but many tests do not make sure that the test people are new.
+
+**Methods.** Six posed expressions from the CREMA-D dataset (7,438 clips, 91 actors) were classified from one still image. Actors were split into 59 for training, 14 for validation and 18 for the test. A classical method (HOG with a linear classifier), a small CNN and three pretrained networks (MobileNetV3, ResNet-18, EfficientNet-B0) were compared. All choices used the validation actors only, and the test was run once. Human raters who had seen the same clips without sound served as reference.
+
+**Results.** The delivered ResNet-18 reached a balanced accuracy of {{final:image.balanced_accuracy|pct}} (95% interval {{final:image.interval.0|pct}} to {{final:image.interval.1|pct}}; chance 16.7%) and {{final:clip.balanced_accuracy|pct}} with five images per clip. A single human rater reached {{test_results:humans.single_rater|pct}}, the classical method {{test_results:models.hog_linear.image.balanced_accuracy|pct}}. A wrong split with the same actors in training and test would have claimed {{test_results:models.side_leaky.image.balanced_accuracy|pct}}. The score was lower for men than for women, for the model and for the human raters.
+
+**Conclusion.** The model recognises posed expressions of new people far better than chance and about as well as one untrained rater. It names what a face shows, not what a person feels, and it was tested only on acted studio clips.

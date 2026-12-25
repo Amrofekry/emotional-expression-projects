@@ -1,0 +1,16 @@
+{
+ "final": "base_resnet18",
+ "model": "resnet18",
+ "lr": 0.0003,
+ "weight_decay": 0.05,
+ "validation": {
+  "hog_linear": 0.5265022675736962,
+  "base_mobilenet_v3_large": 0.5823412698412699,
+  "base_resnet18": 0.624858276643991,
+  "base_efficientnet_b0": 0.5803571428571429,
+  "tune_lr_0.0001": 0.6203231292517007,
+  "tune_lr_0.001": 0.6162131519274376,
+  "tune_wd_0.005": 0.6227324263038548,
+  "tune_wd_0.2": 0.6237244897959183
+ }
+}

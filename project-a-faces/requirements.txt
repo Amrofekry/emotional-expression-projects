@@ -1,0 +1,20 @@
+# Python 3.12 or newer (tested with 3.13 on Linux). The next line selects PyTorch for the processor.
+# With an NVIDIA graphics card, install the matching PyTorch first (pytorch.org) and remove the next line.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+torchvision==0.29.2
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.6.0
+gradio==6.34.0
+pytest==9.2.0
+# Notebook (seaborn draws its overview plots)
+nbclient==0.11.0
+ipykernel==7.4.0
+# Only to rebuild the Word and PDF documents. PDF also needs LibreOffice with its Math part (without it, formulas are blank)
+pypandoc_binary==1.17
+python-docx==1.2.0
