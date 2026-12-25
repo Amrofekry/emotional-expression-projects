@@ -1,0 +1,13 @@
+{
+  "name": "emotion-expression-projects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "5.3.1",
+    "fflate": "0.8.4",
+    "onnxruntime-web": "1.31.1"
+  }
+}

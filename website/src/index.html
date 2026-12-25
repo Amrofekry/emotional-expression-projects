@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotional expression classification: Spring 2027 course projects</title>
+<meta name="description" content="Student handout and starter code: classify seven emotional expressions from face images or from near-infrared videos of dorsal hand veins.">
+<meta name="theme-color" content="#0B3B46">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to the content</a>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>Can a hand show what a face shows?</h1>
+    <p>Build and honestly test a classifier that predicts which of seven emotional expressions a person was showing. Work from face images, or from near-infrared (NIR) videos of the veins on the back of the hand.</p>
+    <p class="term">Course project for third and fourth year students, Spring 2027</p>
+    <p class="actions"><a class="button" href="try.html">Try both projects with your camera</a> <a href="#results">See the results</a> <a href="emotion-project.zip" download>Download starter code</a></p>
+  </div>
+  <canvas id="hand" width="440" height="600" role="img" aria-label="Drawing of the back of a hand in false-colour infrared, with dark veins running from the wrist to the fingers"></canvas>
+  <figure class="pulse">
+    <canvas id="trace" aria-hidden="true"></canvas>
+    <figcaption>Average brightness of the drawn hand above. In a real video, a curve like this carries the pulse. <button type="button" id="pause" hidden>Pause</button></figcaption>
+  </figure>
+</header>
+
+<nav aria-label="Sections"><div>
+  <a href="try.html">Try it</a><a href="#results">Results</a><a href="#projects">Projects</a><a href="#trap">The trap</a><a href="#data">Data</a><a href="#rules">Rules</a><a href="#steps">Steps</a><a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#ethics">Ethics</a><a href="#code">Code</a>
+</div></nav>
+
+<main>
+<section id="results" class="wide">
+  <h2>Both projects, finished</h2>
+  <div class="body pair">
+    <div class="face">
+      <h3>Project 1: faces</h3>
+      <p>From one photo of a person it had never seen, the model named the right one of six expressions {{faces.image.0}}% of the time. A person watching the silent clip got {{faces.human.0}}%, and guessing gets 16.7%.</p>
+      <p><a href="faces.html">Read the faces project</a></p>
+    </div>
+    <div class="vein">
+      <h3>Project 2: hand veins</h3>
+      <p>A feasibility study. Labelled hand-vein videos were not available, so it gives no emotion accuracy for them. A pulse sensor on the skin named the type of film people watched {{veins.main.0}}% of the time; guessing gets 25%.</p>
+      <p><a href="veins.html">Read the hand veins project</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>The two projects</h2>
+  <div class="body">
+    <p>Each team takes one project. Both use the same seven labels, the same rules and the same scores, so results can be compared across teams.</p>
+    <table class="compare">
+      <thead><tr><td></td><th scope="col" class="face">Project 1: faces</th><th scope="col" class="vein">Project 2: hand veins</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Input</th><td data-p="Faces">One face image</td><td data-p="Hand veins">One NIR video of the back of the hand</td></tr>
+        <tr><th scope="row">Question</th><td data-p="Faces">How well can a model recognize expressions on people it has never seen?</td><td data-p="Hand veins">Do hand-vein videos carry any information about emotional expression at all?</td></tr>
+        <tr><th scope="row">What is known</th><td data-p="Faces">Well studied; a working classifier is expected</td><td data-p="Hand veins">Open question; nobody can promise a positive answer</td></tr>
+        <tr><th scope="row">Main difficulty</th><td data-p="Faces">Telling similar expressions apart, such as fear and surprise</td><td data-p="Hand veins">Showing that a result is real and not a side effect of the recording</td></tr>
+        <tr><th scope="row">A good outcome</th><td data-p="Faces">A tested classifier and a clear account of its mistakes</td><td data-p="Hand veins">A trustworthy answer, including “no better than chance”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="trap">
+  <h2>A good score can be a trap</h2>
+  <div class="body">
+    <p>The starter code makes three sets of synthetic vein videos. Below are its scores on people the model never saw. Guessing scores 14%, marked by the line. Which sets contain any emotion? Decide before you open the answers.</p>
+    <div class="sets" id="sets"></div>
+    <p class="note">Balanced accuracy with its 95% interval, 20 synthetic people per set. These scores show how the code behaves. They say nothing about real hands, so never report them as findings.</p>
+  </div>
+</section>
+
+<section id="data">
+  <h2>Data</h2>
+  <div class="body">
+    <p>The seven labels are anger, disgust, fear, happiness, neutral, sadness and surprise. If the course dataset uses a different set, use its labels in both projects.</p>
+    <dl>
+      <dt>Hand veins</dt><dd>NIR videos supplied by the instructor. There is no public replacement we know of, so access must be settled before week 1.</dd>
+      <dt>Faces</dt><dd>Images supplied by the instructor, or the Karolinska Directed Emotional Faces (KDEF). KDEF has 4,900 pictures of 70 people (<a href="https://link.springer.com/article/10.3758/BRM.40.1.109">a study that uses it</a>) and is limited to non-commercial research. Request it from its owners and read their terms yourself.</dd>
+    </dl>
+    <p>Avoid face datasets that do not say who is in each picture. Without a person ID you cannot follow rule 1 below.</p>
+    <p>Describe your data in one file, <code>manifest.csv</code>, with one row per image or video:</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Column</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>path</code></td><td>File location, relative to the CSV</td><td><code>videos/017_fear.avi</code></td></tr>
+        <tr><td><code>subject_id</code></td><td>Who was recorded</td><td><code>017</code></td></tr>
+        <tr><td><code>emotion</code></td><td>The label</td><td><code>fear</code></td></tr>
+        <tr><td><code>order</code></td><td>Position of this recording in that person’s session</td><td><code>3</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Rules for a fair experiment</h2>
+  <div class="body">
+    <p>These rules apply to both projects. Breaking rule 1 or 2 makes the results invalid.</p>
+    <ol class="rules">
+      <li><strong>Split by person.</strong> Nobody may appear in both training and test data. Otherwise the model can score well by recognizing the person.</li>
+      <li><strong>Keep test data out of every decision.</strong> Choose settings on training and validation people only. For a neural network, run the test set once, at the end.</li>
+      <li><strong>Compare with chance.</strong> With seven equally common emotions, guessing scores 1/7, about 14%.</li>
+      <li><strong>Report the same scores.</strong> Give balanced accuracy with its 95% interval, the permutation p-value, macro F1 and a confusion matrix. The starter code prints all of them.</li>
+      <li><strong>Start simple.</strong> A complex model only counts as progress if it beats the simple baseline on the same people.</li>
+      <li><strong>Say “expression”, not “feeling”.</strong> If people were asked to pose an emotion, your labels describe what they showed. They do not prove what anyone felt.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="steps" class="wide">
+  <h2>What your team does</h2>
+  <div class="body pair">
+    <div class="face">
+      <h3>Project 1: faces</h3>
+      <ol>
+        <li><strong>Look at the data.</strong> Count images per emotion and per person. View at least 50 images and note wrong or doubtful labels.</li>
+        <li><strong>Run the baseline.</strong> It describes each image by its edge directions and fits a linear classifier.</li>
+        <li><strong>Fine-tune a pretrained network.</strong> The starter code supplies ResNet-18, already trained on ImageNet photos. Compare it with the baseline on the same test people by rerunning the baseline with <code>--held-out</code>.</li>
+        <li><strong>Improve one thing.</strong> Choose one change, such as face cropping, different augmentation or another network. Predict its effect in writing before you run it, then test it.</li>
+        <li><strong>Study the mistakes.</strong> Which emotions are confused, and do the wrong images show why? Check whether accuracy differs between groups of people if your data records them.</li>
+        <li><strong>Optional: try other people’s photos.</strong> Test on a second dataset. Scores usually drop, and explaining the drop is worth more than hiding it.</li>
+      </ol>
+    </div>
+    <div class="vein">
+      <h3>Project 2: hand veins</h3>
+      <p>The idea to test: emotion can change heart rate and blood flow, and NIR video may show traces of that in the hand. Whether the traces are strong enough to tell emotions apart is unknown.</p>
+      <ol>
+        <li><strong>Look at the data.</strong> Watch at least 20 videos. Check frame rate, length, hand position and movement.</li>
+        <li><strong>Extract the signals.</strong> The starter code turns each video into three curves over time: brightness (which carries the pulse), vein contrast and motion. Confirm in <code>preview.png</code> that it found the hand.</li>
+        <li><strong>Check the pulse.</strong> Plot brightness for five clips. If no plausible heart rate is visible, say so, because later steps depend on it.</li>
+        <li><strong>Run the single-frame baseline.</strong> It sees one still image, so it cannot use the pulse.</li>
+        <li><strong>Run the temporal model.</strong> It uses pulse rate and strength, plus the level and variation of each signal. Does time add anything over a still frame?</li>
+        <li><strong>Run the confound check.</strong> If everyone was recorded in the same emotion order, a warming or tiring hand can look like an emotion. The starter code tests for this.</li>
+        <li><strong>Improve one thing.</strong> Examples are a better vein-width measure, motion correction or the supplied 1-D network. Predict its effect in writing first.</li>
+        <li><strong>Reach a verdict.</strong> Choose one: evidence of a signal, no evidence, or cannot tell because of a confound. Defend it with your numbers.</li>
+      </ol>
+      <p>If order and emotion are locked together in your data, no analysis can fully separate them. “Cannot tell” is then the correct verdict, along with a recording plan that would fix it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <h2>Schedule</h2>
+  <div class="body">
+    <p>The project runs for 12 weeks in teams of three or four. This is the proposed plan; your instructor will confirm it before week 1.</p>
+    <table class="weeks">
+      <thead><tr><th scope="col">Weeks</th><th scope="col">Work</th><th scope="col">Hand in</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" style="--a:1;--b:3">1–2</th><td>Set up the code, run it on synthetic data, sign the data agreement</td><td data-p="Hand in">Screenshot of passing tests</td></tr>
+        <tr><th scope="row" style="--a:3;--b:5">3–4</th><td>Explore the real data, build the manifest</td><td data-p="Hand in">Two-page data report</td></tr>
+        <tr><th scope="row" style="--a:5;--b:7">5–6</th><td>Baseline results</td><td data-p="Hand in">One-page result with confusion matrix</td></tr>
+        <tr><th scope="row" style="--a:7;--b:10">7–9</th><td>Main model; Project 2 also runs the confound check</td><td data-p="Hand in">Progress talk, 5 minutes</td></tr>
+        <tr><th scope="row" style="--a:10;--b:12">10–11</th><td>One improvement, then error analysis</td><td data-p="Hand in">Written prediction, before the run</td></tr>
+        <tr><th scope="row" style="--a:12;--b:13">12</th><td>Final test and write-up</td><td data-p="Hand in">Report, code and 10-minute talk</td></tr>
+      </tbody>
+    </table>
+    <p>The final report is at most eight pages: question, data, method, results, mistakes and limits. Your code must reproduce every number in it.</p>
+  </div>
+</section>
+
+<section id="grading">
+  <h2>Grading</h2>
+  <div class="body">
+    <p>High accuracy earns no marks by itself, and a careful negative result can earn full marks. These weights are proposed; your instructor will confirm them.</p>
+    <table class="marks">
+      <thead><tr><th scope="col">Part</th><th scope="col">Weight</th><th scope="col">Full marks look like</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Experiment design</th><td style="--w:30">30%</td><td>All rules followed; the confound check is done and understood (Project 2)</td></tr>
+        <tr><th scope="row">Analysis</th><td style="--w:25">25%</td><td>Mistakes explained with examples; claims match the evidence</td></tr>
+        <tr><th scope="row">Implementation</th><td style="--w:20">20%</td><td>Code runs from a clean copy and reproduces the report</td></tr>
+        <tr><th scope="row">Report and talk</th><td style="--w:15">15%</td><td>A classmate from the other project could follow it</td></tr>
+        <tr><th scope="row">Data report and milestones</th><td style="--w:10">10%</td><td>Complete and on time</td></tr>
+      </tbody>
+    </table>
+    <p>The same person appearing in training and test data caps the experiment design mark at half.</p>
+  </div>
+</section>
+
+<section id="ethics">
+  <h2>Ethics and consent</h2>
+  <div class="body">
+    <p>Faces and hand veins identify people, so treat every file as personal data.</p>
+    <ul>
+      <li>Use recordings only if the people in them agreed to this kind of use. The instructor confirms this before release.</li>
+      <li>Keep the data on approved storage. Do not post it, share it or upload it to online AI tools.</li>
+      <li>Show a person’s image in a report or talk only if their consent covers publication.</li>
+      <li>Delete your copies when the course ends.</li>
+      <li>Include a short paragraph on misuse: what could go wrong if someone used your model to judge people at work, at school or at a border?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Starter code</h2>
+  <div class="body">
+    <p>The download holds working baselines for both projects, tests and a README that covers every command. It contains no face or hand recordings.</p>
+    <p><a class="button" href="emotion-project.zip" download>Download starter code</a></p>
+    <h3>Set up and try it on synthetic data</h3>
+    <pre><code>pip install -r requirements.txt
+python -m pytest -q
+python scripts/make_synthetic.py</code></pre>
+    <h3 class="face">Project 1</h3>
+    <pre><code>python scripts/train_face.py MANIFEST --model baseline
+python scripts/train_face.py MANIFEST --model resnet
+python scripts/train_face.py MANIFEST --model baseline --held-out</code></pre>
+    <h3 class="vein">Project 2</h3>
+    <pre><code>python scripts/extract_veins.py MANIFEST
+python scripts/train_veins.py MANIFEST --model frame
+python scripts/train_veins.py MANIFEST --model temporal
+python scripts/check_confounds.py MANIFEST</code></pre>
+    <p>Replace <code>MANIFEST</code> with the path to your <code>manifest.csv</code>.</p>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

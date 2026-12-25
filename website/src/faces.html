@@ -1,0 +1,81 @@
+<!-- title: Faces: naming the expression a face shows -->
+<!-- description: Results of the face project: six acted expressions, 91 actors, tested once on 18 people the model had never seen. -->
+<header class="top">
+  <div>
+    <p><a href="./">Course projects</a></p>
+    <h1>The model reads a new face about as well as one person does</h1>
+    <p>From one photo, it named the expression correctly {{faces.image.0}}% of the time. A person watching the same clip without sound got {{faces.human.0}}%. Guessing would get 16.7%.</p>
+  </div>
+</header>
+<nav aria-label="Sections"><div>
+  <a href="#result">Result</a><a href="#method">Method</a><a href="#expressions">Expressions</a><a href="#split">Splitting</a><a href="#limits">Limits</a><a href="#files">Files</a><a href="try.html#face">Try it</a><a href="veins.html">Hand veins project</a>
+</div></nav>
+<main>
+<section id="result">
+  <h2>Result on 18 new people</h2>
+  <div class="body">
+    <p>The test held 1,464 clips of 18 actors who appeared in no training or validation data. The test data played no part in any choice, and the test was run once.</p>
+    [[models]]
+    <p class="note">Balanced accuracy with its 95% interval. The dark line marks guessing (16.7%). The ResNet-18 was chosen on separate validation actors before the test.</p>
+    <p>Training the chosen network again with two other random seeds gave {{faces.seeds.0}}% and {{faces.seeds.1}}%, so small gaps between networks mean little. Averaging five frames of a clip gave {{faces.clip.0}}%.</p>
+  </div>
+</section>
+<section id="method">
+  <h2>How it works</h2>
+  <div class="body">
+    <p>The data are CREMA-D: 7,438 usable clips of 91 actors, each asked to show anger, disgust, fear, happiness, sadness or a neutral face.</p>
+    <ol>
+      <li><strong>Find the face.</strong> A detector locates the face and both eyes in five frames of each clip.</li>
+      <li><strong>Line it up.</strong> Each face is turned and scaled so the eyes always sit in the same place.</li>
+      <li><strong>Split by actor.</strong> 59 actors for training, 14 for choosing settings, 18 for the test.</li>
+      <li><strong>Train and compare.</strong> An edge-based classical method, a small network, and three networks already trained on everyday photos.</li>
+      <li><strong>Test once.</strong> The best recipe on the validation actors meets the test actors.</li>
+    </ol>
+    <p>The delivered model needs about 19 milliseconds per aligned face on one processor core. No graphics card was used.</p>
+  </div>
+</section>
+<section id="expressions">
+  <h2>Which expressions are hard</h2>
+  <div class="body">
+    <p>Happy faces are easy and sad faces are hard, for the model and for people.</p>
+    [[recall]]
+    <p class="note">Share of clips named correctly. The model saw one image; people watched the whole silent clip.</p>
+    <h3>What the model mixes up</h3>
+    [[confusion]]
+    <p class="note">Each row is the expression shown, each column the name the model gave, in percent of the row. Rows may not add to exactly 100 because of rounding.</p>
+  </div>
+</section>
+<section id="split">
+  <h2>A wrong split adds 13 points</h2>
+  <div class="body">
+    <p>We broke the most important rule on purpose and let the same actors appear in training and test. The score rose to {{faces.leaky.0}}%. The recipe was the same; the model could now profit from knowing the people.</p>
+    [[split]]
+    <p>A score above this one in another study may therefore come from the split, not from a better model.</p>
+  </div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="body">
+    <ul>
+      <li><strong>It names what a face shows, not what a person feels.</strong> The actors were told which expression to show.</li>
+      <li><strong>It scored lower for men.</strong> {{faces.men.0}}% against {{faces.women.0}}% for women, a gap of {{faces.gap.0}} points (95% interval {{faces.gap.1}} to {{faces.gap.2}}). Human raters show a similar gap: {{faces.men.1}}% and {{faces.women.1}}%. The model must not be called fair.</li>
+      <li><strong>It was tested only on acted clips from one studio.</strong> Expect lower scores on everyday photos.</li>
+      <li><strong>It must not be used to judge people</strong> at work, at school or at a border.</li>
+    </ul>
+    <p class="note">Data: Cao et al. (2014), <a href="https://doi.org/10.1109/TAFFC.2014.2336244">CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset</a>, Open Database License. No pictures of the actors are shown here.</p>
+  </div>
+</section>
+<section id="files">
+  <h2>Files</h2>
+  <div class="body">
+    <p><a class="button" href="try.html#face">Try it with your camera</a></p>
+    <ul>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-a-faces/docs/04_report.pdf">Report (PDF)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-a-faces/docs/presentation.pptx">Slides (PowerPoint)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-a-faces/docs/07_viva.pdf">Viva questions and answers (PDF)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/tree/main/project-a-faces">Program, tests, trained models and all documents</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/archive/refs/heads/main.zip">Both projects in one ZIP</a>, about 90 MB</li>
+    </ul>
+  </div>
+</section>
+</main>

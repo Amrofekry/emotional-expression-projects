@@ -1,6 +1,7 @@
 # Emotional Expression Projects
 
-Two complete course projects, Spring 2027. Results at a glance: <https://emotion-expression-projects.vercel.app>
+Two complete course projects, Spring 2027. Results at a glance: <https://emotion-expression-projects.vercel.app>.
+**[Try both with your own camera](https://emotion-expression-projects.vercel.app/try.html)**, in the browser, without installing anything.
 
 | | [Project A: faces](project-a-faces) | [Project B: dorsal hand veins](project-b-veins) |
 |---|---|---|
@@ -10,7 +11,7 @@ Two complete course projects, Spring 2027. Results at a glance: <https://emotion
 | Report | [PDF](project-a-faces/docs/04_report.pdf) | [PDF](project-b-veins/docs/04_report.pdf) |
 | Slides | [PowerPoint](project-a-faces/docs/presentation.pptx) | [PowerPoint](project-b-veins/docs/presentation.pptx) |
 
-Each folder has its own README, tests, demo, trained models, user guide and viva questions.
+[`website`](website) holds the pages and the camera version. Each folder has its own README, tests, demo, trained models, user guide and viva questions.
 [COMPLETION_RECORD.pdf](COMPLETION_RECORD.pdf) lists where everything is, what was checked and what was not.
 
 ## Use with care

@@ -1,0 +1,76 @@
+<!-- title: Hand veins: can they show an emotional expression? -->
+<!-- description: A feasibility study with four tests. It reports no accuracy for emotion from real hand-vein video, because the labelled videos were not available. -->
+<header class="top">
+  <div>
+    <p><a href="./">Course projects</a></p>
+    <h1>Hand veins and emotion: worth testing, not yet answered</h1>
+    <p>This study gives no accuracy for emotion from real hand-vein video. The labelled videos, BADAWI-AGC, are shared by their authors on request and were not available. Instead, it tests the four links the idea depends on.</p>
+  </div>
+</header>
+<nav aria-label="Sections"><div>
+  <a href="#identity">Identity</a><a href="#pulse-test">Pulse</a><a href="#camera">Camera</a><a href="#people">Number of people</a><a href="#verdict">Verdict</a><a href="#files">Files</a><a href="try.html#hand">Try it</a><a href="faces.html">Faces project</a>
+</div></nav>
+<main>
+<section id="identity">
+  <h2>Link 1: a vein picture shows who, not what</h2>
+  <div class="body">
+    <p>We compared 1,782 real near-infrared pictures from two sets of people. Matching hands by their veins went wrong only {{veins.eer.0}}% and {{veins.eer.1}}% of the time.</p>
+    <p>That is a danger here. We gave every hand one of seven labels at random, so there was nothing to learn. With a wrong split, the classifier still “predicted” them.</p>
+    [[leak]]
+    <p class="note">Accuracy on labels without meaning, first set of 138 people. The dark line marks guessing (14.3%).</p>
+  </div>
+</section>
+<section id="pulse-test">
+  <h2>Link 2: a real pulse carries a weak trace</h2>
+  <div class="body">
+    <p>30 people watched eight films: amusing, boring, relaxing or scary. A sensor on the skin recorded their pulse. Seven simple pulse measures were used to name the type of film for people the model had never met.</p>
+    [[pulse]]
+    <p class="note">Balanced accuracy with its 95% interval. The dark line marks guessing (25%). For the main result, none of 1,000 runs with shuffled labels did as well.</p>
+    <p>The result is better than guessing, but the effect is small. The order control shows no sign that the result comes from time passing. These are film types, not facial expressions, and the sensor touched the skin.</p>
+  </div>
+</section>
+<section id="camera">
+  <h2>Link 3: a camera needs a still hand</h2>
+  <div class="body">
+    <p>We put real pulse waves into real vein pictures to make <strong>simulated</strong> videos, then checked how often the program found the right heart rate.</p>
+    [[camera]]
+    <p class="note">Percent of simulated videos with the heart rate right within 5 beats per minute. Luck alone gives {{veins.luck}}%. Pulse strength is the change in brightness with each beat.</p>
+    <p>At the strongest pulse, 0.5%, pulse measures from the simulated video named the film type in {{veins.simulated.0}}% of cases ({{veins.simulated.1}} to {{veins.simulated.2}}; guessing 25%). Two video networks stayed at chance, {{veins.gru.0}}% and {{veins.cnn3d.0}}%. None of this is shown for real hands yet.</p>
+  </div>
+</section>
+<section id="people">
+  <h2>Link 4: how many people a study needs</h2>
+  <div class="body">
+    <p>With seven expressions, guessing scores 14.3%. The fewer people take part, the larger an effect must be before a study can find it.</p>
+    [[power]]
+    <p class="note">Smallest true accuracy that a study would detect 80% of the time, from simulated experiments. BADAWI-AGC describes 200 people.</p>
+  </div>
+</section>
+<section id="verdict">
+  <h2>Verdict</h2>
+  <div class="body">
+    <p>The idea can be tested, but it is not proven. If there is an effect, it is likely to be small. A convincing study needs:</p>
+    <ul>
+      <li>people split between training and test, never single pictures or frames;</li>
+      <li>the expressions recorded in a different random order for each person;</li>
+      <li>a still, supported hand at a steady temperature, and video with little compression;</li>
+      <li>ethics approval and written consent, because veins identify a person.</li>
+    </ul>
+    <p>The analysis program and a recording protocol are ready for those videos.</p>
+    <p class="note">Data: <a href="https://doi.org/10.1038/s41597-019-0209-0">CASE</a> for the pulse, and an open set of dorsal hand vein pictures from Bogotá. The vein pictures state no licence, so none are shown here.</p>
+  </div>
+</section>
+<section id="files">
+  <h2>Files</h2>
+  <div class="body">
+    <p><a class="button" href="try.html#hand">Try it with your camera</a></p>
+    <ul>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-b-veins/docs/04_report.pdf">Report (PDF)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-b-veins/docs/presentation.pptx">Slides (PowerPoint)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/raw/main/project-b-veins/docs/07_viva.pdf">Viva questions and answers (PDF)</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/tree/main/project-b-veins">Program, tests, trained models and all documents</a></li>
+      <li><a href="https://github.com/Amrofekry/emotional-expression-projects/archive/refs/heads/main.zip">Both projects in one ZIP</a>, about 90 MB</li>
+    </ul>
+  </div>
+</section>
+</main>
