@@ -11,8 +11,25 @@ Two complete course projects, Spring 2027. Results at a glance: <https://emotion
 | Report | [PDF](project-a-faces/docs/04_report.pdf) | [PDF](project-b-veins/docs/04_report.pdf) |
 | Slides | [PowerPoint](project-a-faces/docs/presentation.pptx) | [PowerPoint](project-b-veins/docs/presentation.pptx) |
 
-[`website`](website) holds the pages and the camera version. Each folder has its own README, tests, demo, trained models, user guide and viva questions.
+Each project folder has its own README, tests, demo, trained models, user guide and viva questions.
+[`website`](website) holds the pages and the camera version.
 [COMPLETION_RECORD.pdf](COMPLETION_RECORD.pdf) lists where everything is, what was checked and what was not.
+
+## Run it on your computer
+
+You need Python 3.12 or newer and about 2 GB of free space. The ZIP of this repository is about 116 MB.
+
+```
+git clone https://github.com/Amrofekry/emotional-expression-projects.git
+cd emotional-expression-projects/project-a-faces       # or project-b-veins
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q                                    # 13 tests in A, 21 in B
+python app.py                                          # demo in the browser
+```
+
+The camera version on the website was tested with recorded and simulated video in place of a camera. It has not been
+validated on real people with ordinary cameras.
 
 ## Use with care
 
